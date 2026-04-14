@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Eliza Southwick – Guessing Game</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;700&display=swap" rel="stylesheet" />
+
+  <style>
+    body {
+      font-family: 'Open Sans', sans-serif;
+      background-color: #f8f9fa;
+    }
+
+    .masthead {
+      background:
+        linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
+        url('https://image5.sixthtone.com/image/5/58/845.jpg');
+      background-size: cover;
+      background-position: center;
+      padding: 5rem 0;
+      color: white;
+      text-align: center;
+    }
+
+    .masthead h1 {
+      font-weight: 700;
+    }
+
+    .masthead p {
+      font-size: 1.2rem;
+    }
+
+    .game-card {
+      max-width: 650px;
+      margin: -40px auto 60px auto;
+      background-color: white;
+      padding: 35px;
+      border-radius: 14px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+      position: relative;
+      z-index: 2;
+    }
+
+    .game-card h2 {
+      margin-bottom: 15px;
+    }
+
+    .form-control {
+      max-width: 160px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    #message {
+      margin-top: 20px;
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    #attempts {
+      margin-top: 10px;
+      color: #6c757d;
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav class="navbar navbar-expand-lg navbar-light bg-light fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">Eliza Southwick</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+        <ul class="navbar-nav">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="scratch.html">Scratch Page</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div style="padding-top: 76px;">
+    <header class="masthead">
+      <div class="container">
+        <h1 class="display-5">Guessing Game</h1>
+        <p class="lead mb-0">A small web app created as part of my final web development project.</p>
+      </div>
+    </header>
+
+    <main class="container">
+      <div class="game-card text-center">
+        <h2>Guess the Number</h2>
+        <p class="mb-4">I’m thinking of a number between <strong>1 and 50</strong>. See if you can guess it.</p>
+
+        <input type="number" id="guessInput" class="form-control mb-3" min="1" max="50" placeholder="1-50">
+
+        <div>
+          <button class="btn btn-primary me-2" onclick="checkGuess()">Guess</button>
+          <button class="btn btn-outline-secondary" onclick="resetGame()">Reset</button>
+        </div>
+
+        <p id="message"></p>
+        <p id="attempts"></p>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    let secretNumber = Math.floor(Math.random() * 50) + 1;
+    let tries = 0;
+    let gameOver = false;
+
+    function checkGuess() {
+      if (gameOver) return;
+
+      const guess = parseInt(document.getElementById("guessInput").value, 10);
+      const message = document.getElementById("message");
+      const attempts = document.getElementById("attempts");
+
+      if (isNaN(guess) || guess < 1 || guess > 50) {
+        message.textContent = "Please enter a number between 1 and 50.";
+        message.style.color = "#b26a00";
+        return;
+      }
+
+      tries++;
+
+      if (guess === secretNumber) {
+        message.textContent = "You guessed it correctly!";
+        message.style.color = "#198754";
+        gameOver = true;
+      } else if (guess < secretNumber) {
+        message.textContent = "Too low. Try again.";
+        message.style.color = "#dc3545";
+      } else {
+        message.textContent = "Too high. Try again.";
+        message.style.color = "#dc3545";
+      }
+
+      attempts.textContent = "Attempts: " + tries;
+    }
+
+    function resetGame() {
+      secretNumber = Math.floor(Math.random() * 50) + 1;
+      tries = 0;
+      gameOver = false;
+
+      document.getElementById("guessInput").value = "";
+      document.getElementById("message").textContent = "";
+      document.getElementById("attempts").textContent = "";
+    }
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Junk Journals</title>
+  <link rel="stylesheet" href="scratch.css">
+</head>
+
+<body id="top">
+
+  <header>
+    <h1>Crafting a Junk Journal</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="other.html">Game</a>
+      <a href="#tableau-section">Jump to Tableau</a>
+    </nav>
+  </header>
+
+  <div class="intro-box">
+    <h2>My Favorite Guide</h2>
+
+    <iframe width="560" height="315"
+      src="https://www.youtube.com/embed/eEXM0iSEOc8"
+      title="YouTube video player"
+      frameborder="0"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+      allowfullscreen>
+    </iframe>
+
+    <p>
+      Creating junk journals is one of my favorite hobbies. I love gathering vintage papers,
+      old book pages, stickers, and other fun materials, then turning them into a creative handmade book.
+      Junk journaling lets me combine art, design, and storytelling in a personal way.
+    </p>
+  </div>
+
+  <div class="supply-box">
+    <h2>Supplies and Inspiration</h2>
+
+    <ol>
+      <li>Supplies I Use
+        <ul>
+          <li>Mod Podge</li>
+          <li>Paint Brush</li>
+          <li>Vintage books</li>
+          <li>Old journal pages</li>
+        </ul>
+      </li>
+      <li>Places to Source Pictures and Materials
+        <ul>
+          <li>Art stores</li>
+          <li>Vintage bookstores</li>
+          <li>Thrift stores</li>
+          <li>Scrap bins and paper shops</li>
+        </ul>
+      </li>
+    </ol>
+
+    <img src="https://heneage.com/sites/default/files/styles/hero1024/public/2017-10/banner-antiquarian.jpg?h=d1cb525d&itok=icqgEKb3"
+         alt="Vintage books and paper materials for junk journaling">
+  </div>
+
+  <div class="tableau-box" id="tableau-section">
+    <h2>Junk Journaling and Creative Inspiration Data</h2>
+
+    <p>
+      This Tableau visualization connects to junk journaling through creativity, visual arts,
+      and artistic inspiration. Since junk journaling is a highly creative hobby, I wanted to include
+      a graph related to the broader world of artists and creative expression.
+    </p>
+
+    <div class='tableauPlaceholder' id='vizArtist' style='position: relative'>
+      <noscript>
+        <a href='#'>
+          <img alt='Artist Population Dashboard'
+               src='https://public.tableau.com/static/images/Th/TheArtistPopulation/theartistpopulation-dashboard/1_rss.png'
+               style='border: none' />
+        </a>
+      </noscript>
+
+      <object class='tableauViz' style='display:none;'>
+        <param name='host_url' value='https://public.tableau.com/' />
+        <param name='embed_code_version' value='3' />
+        <param name='site_root' value='' />
+        <param name='name' value='TheArtistPopulation/theartistpopulation-dashboard' />
+        <param name='tabs' value='no' />
+        <param name='toolbar' value='yes' />
+      </object>
+    </div>
+  </div>
+
+  <div class="back-top">
+    <a href="#top">Jump to Top</a>
+  </div>
+
+  <script type='text/javascript'>
+    var divElement = document.getElementById('vizArtist');
+    var vizElement = divElement.getElementsByTagName('object')[0];
+    vizElement.style.width = '100%';
+    vizElement.style.height = '600px';
+
+    var scriptElement = document.createElement('script');
+    scriptElement.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';
+    vizElement.parentNode.insertBefore(scriptElement, vizElement);
+  </script>
+
+</body>
+</html>
